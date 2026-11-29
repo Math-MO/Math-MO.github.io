@@ -1041,8 +1041,8 @@ def facts_list(p, rows):
         '<div><dt>%s</dt><dd>%s</dd></div>' % (p.plain(key), p.rich(value)) for key, value in rows)
 
 
-def game_facts(p, g):
-    return [
+def game_facts(p, g, website=True):
+    rows = [
         (UI['facts']['developer'], '{studio} ({publisher})'),
         (UI['facts']['platforms'], g['platforms']),
         (UI['facts']['release'], g['status_text']),
@@ -1050,9 +1050,11 @@ def game_facts(p, g):
         (UI['facts']['languages'], g['languages']),
         (UI['facts']['genre'], g['genre']),
         (UI['facts']['bundle'], g['bundle_id']),
-        (UI['facts']['website'], '[%s](%s)' % (p.url('games/%s/' % g['slug']).split('//')[1],
-                                               '/games/%s/' % g['slug'])),
     ]
+    if website:
+        rows.append((UI['facts']['website'], '[%s](%s)' % (p.url('games/%s/' % g['slug']).split('//')[1],
+                                                         '/games/%s/' % g['slug'])))
+    return rows
 
 
 def crumbs(p, trail):
@@ -1342,7 +1344,8 @@ def game_page(p, g):
         p.plain(GAME_WORDS['features']), features)
     places = ''.join(
         '<li><figure>%s<figcaption><span>%s</span><strong>%s</strong></figcaption></figure></li>' % (
-            p.img(art + name, alt, '', True, (400, 800), '(min-width: 900px) 300px, 45vw'),
+            p.img(art + name, alt, '', True, (400, 800),
+                  '(min-width: 900px) 170px, (min-width: 700px) 30vw, 45vw'),
             p.plain(GAME_WORDS['place']).replace('{n}', str(i + 1)), p.plain(title))
         for i, (name, title, alt) in enumerate(g['places']))
     places = ('<section class="g-section g-dark" aria-labelledby="places-title"><div class="wrap">'
@@ -1352,7 +1355,7 @@ def game_page(p, g):
              '<div><h2 id="money-title">%s</h2><p class="hint">%s</p>%s<p class="note">%s</p></div>'
              '<div><h2 id="facts-title">%s</h2>%s</div></div></section>') % (
         p.plain(GAME_WORDS['money']), p.plain(g['money_intro']), facts_list(p, g['money']),
-        p.rich(g['money_note']), p.plain(GAME_WORDS['facts']), facts_list(p, game_facts(p, g)))
+        p.rich(g['money_note']), p.plain(GAME_WORDS['facts']), facts_list(p, game_facts(p, g, website=False)))
     helps = ('<section class="g-section g-dark" aria-labelledby="help-title"><div class="wrap"><h2 id="help-title">'
              '%s</h2><div class="help-grid"><a class="help-card" href="%s"><h3>%s</h3><p>%s</p></a>'
              '<a class="help-card" href="%s"><h3>%s</h3><p>%s</p></a>%s</div></div></section>') % (
