@@ -62,7 +62,7 @@ UI = {
     'press': L('Press', 'Presse'),
     'press_kit': L('Press kit', 'Kit presse'),
     'contact': L('Contact', 'Contact'),
-    'main_nav': L('Main', 'Principale'),
+    'main_nav': L('Main menu', 'Menu principal'),
     'breadcrumb': L('Breadcrumb', 'Fil d’Ariane'),
     'language': L('Language', 'Langue'),
     'legal': L('Legal', 'Légal'),
@@ -374,7 +374,7 @@ GAMES = [
                'iPad, tu peux aussi modifier l’autorisation de suivi dans Réglages de l’appareil, '
                'Confidentialité et sécurité, Suivi. La [politique de confidentialité](/games/junkpaws/privacy/) '
                'donne le détail.')),
-            (L('I am stuck on a level. What can I do?', 'Je suis coincé sur un niveau. Que faire ?'),
+            (L('I am stuck on a level. What can I do?', 'Je bloque sur un niveau. Que faire ?'),
              L('If an object is stuck, first remove what is on top of it: pieces that no bin wants wait on the '
                'tray. Three boosters can help: the magnet pulls three wanted pieces out of the heap, undo sends '
                'the last piece back, and the extra slot opens a seventh place on the tray. You can also pinch '
@@ -549,7 +549,7 @@ HOME = {
                     'L’un s’apprête à sortir, l’autre est en chantier.'),
     'how_h2': L('How the games are made', 'Comment les jeux sont faits'),
     'how_lead': L('Four rules that fit a studio of one.', 'Quatre règles à la mesure d’un studio d’une personne.'),
-    'about_h2': L('An island of one', 'Une île pour une personne'),
+    'about_h2': L('An island of one', 'Une île, une personne'),
     'about': [
         L('“Isula” means “island” in Corsican. The studio is about that size: Mathéo Riba designs, programs '
           'and publishes each game himself.',
@@ -1151,9 +1151,9 @@ def layout(p, title, description, body, share=None, ld=(), body_class='', body_s
         p.href(path), ' aria-current="page"' if p.path == path else
         (' aria-current="true"' if p.path.startswith(path) else ''), p.plain(UI[key])) for path, key in NAV)
     switch = ''.join(
-        '<a href="%s" lang="%s" hreflang="%s"%s><abbr title="%s">%s</abbr></a>' % (
-            p.href(p.path if twins else '', lang), lang, lang, ' aria-current="true"' if lang == p.lang else '',
-            LANGUAGE_NAMES[lang], lang.upper()) for lang in SITE['languages'])
+        '<a href="%s" lang="%s" hreflang="%s" aria-label="%s" title="%s"%s>%s</a>' % (
+            p.href(p.path if twins else '', lang), lang, lang, LANGUAGE_NAMES[lang], LANGUAGE_NAMES[lang],
+            ' aria-current="true"' if lang == p.lang else '', lang.upper()) for lang in SITE['languages'])
     mark = MARK % (p.asset('assets/brand/mark.svg'), 36, 36)
     header = ('<a class="skip" href="#main">%s</a><header class="site-header"><div class="wrap bar">'
               '<a class="brand" href="%s">%s<span>%s</span></a>'
@@ -1562,7 +1562,7 @@ def main():
         'start_url': BASE_PATH, 'display': 'browser', 'background_color': '#fbf7ee',
         'theme_color': SITE['theme_colour'],
         'icons': [{'src': BASE_PATH + 'assets/brand/icon-%d.png' % size, 'sizes': '%dx%d' % (size, size),
-                   'type': 'image/png', 'purpose': 'any maskable'} for size in (192, 512)],
+                   'type': 'image/png', 'purpose': 'any'} for size in (192, 512)],
     }, ensure_ascii=False, indent=2) + '\n')
     for old in before:                      # pages that no longer exist
         if old and old not in WRITTEN and os.path.exists(os.path.join(ROOT, old)):
