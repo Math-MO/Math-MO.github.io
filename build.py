@@ -1083,11 +1083,12 @@ def organisation_ld(p):
     }
 
 
-def page_header(p, title, lead=None, trail=None, date=False):
-    return ('<header class="page-head"><div class="wrap narrow">%s<h1>%s</h1>%s%s</div></header>' % (
-        crumbs(p, trail) if trail else '', p.plain(title),
-        '<p class="lead">%s</p>' % p.rich(lead) if lead else '',
-        '<p class="date">%s</p>' % p.plain(UI['updated']) if date else ''))
+def page_header(p, title, lead=None, trail=None, date=False, art=''):
+    return ('<header class="page-head"><div class="wrap narrow">%s<div class="head-row"><div><h1>%s</h1>%s%s'
+            '</div>%s</div></div></header>' % (
+                crumbs(p, trail) if trail else '', p.plain(title),
+                '<p class="lead">%s</p>' % p.rich(lead) if lead else '',
+                '<p class="date">%s</p>' % p.plain(UI['updated']) if date else '', art))
 
 
 # ---------------------------------------------------------------- layout
@@ -1426,7 +1427,8 @@ def studio(p):
         state = p.plain(g['status_text'])
         listing += '<li><a href="%s">%s</a>: %s. %s</li>' % (
             game_href(p, g), esc(g['name']), state[0].lower() + state[1:], p.plain(g['card_text']))
-    body = page_header(p, s['title'], s['lead'], trail)
+    body = page_header(p, s['title'], s['lead'], trail,
+                       art=MARK.replace('"mark"', '"mark head-art"') % (p.asset('assets/brand/mark.svg'), 132, 132))
     body += ('<section class="section"><div class="wrap narrow prose"><h2>%s</h2><p>%s</p><h2>%s</h2>%s'
              '<h2>%s</h2><ul>%s</ul><h2>%s</h2><p>%s</p><h2>%s</h2><p>%s</p></div></section>') % (
         p.plain(s['name_h2']), p.rich(s['name']), p.plain(s['how_h2']), principles(p), p.plain(s['games_h2']),
