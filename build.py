@@ -37,7 +37,7 @@ SITE = {
     'country': L('France', 'France'),
     'host': L('GitHub Pages, GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA',
               'GitHub Pages, GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis'),
-    'legal_date': (2026, 11, 29),               # printed on the legal pages
+    'legal_date': (2026, 12, 5),                # printed on the legal pages
     'languages': ('en', 'fr'),                  # the first one lives at /, the others under /<code>/
     'theme_colour': '#0e2f3a',
 }
@@ -118,16 +118,16 @@ GAMES = [
         'bundle_id': 'com.junkpaws.game',
         'status': 'soon',
         'status_text': L('Coming soon on the App Store', 'Bientôt sur l’App Store'),
-        'platforms': L('iPhone and iPad', 'iPhone et iPad'),
+        'platforms': L('iPhone', 'iPhone'),
         'genre': L('Puzzle (sorting)', 'Casse-tête (tri)'),
         'languages': L('English and French', 'Français et anglais'),
         'price': L('Free, with ads and optional in-app purchases',
                    'Gratuit, avec publicités et achats intégrés facultatifs'),
         'tagline': L('Sort the heap. Fill the bins. Keep the tray clear.',
                      'Trie le tas. Remplis les bennes. Garde l’établi dégagé.'),
-        'pitch': L('A free sorting puzzle for iPhone and iPad: pick the right objects out of a junk heap and '
+        'pitch': L('A free sorting puzzle for iPhone: pick the right objects out of a junk heap and '
                    'send them to the bins that ask for them, before your tray fills up.',
-                   'Un casse-tête de tri gratuit pour iPhone et iPad : sors les bons objets d’un tas de '
+                   'Un casse-tête de tri gratuit pour iPhone : sors les bons objets d’un tas de '
                    'bric-à-brac et envoie-les dans les bennes qui les demandent, avant que ton établi soit plein.'),
         'card_text': L('A junk heap, three bins and a raccoon who knows where everything goes.',
                        'Un tas de bric-à-brac, trois bennes et un raton laveur qui sait où tout se range.'),
@@ -326,8 +326,8 @@ GAMES = [
                            'chose ? [Écris-moi](#contact).'),
         'faq': [
             (L('When does Junkpaws come out?', 'Quand sort Junkpaws ?'),
-             L('Junkpaws is coming soon on the App Store, for iPhone and iPad. There is no release date yet.',
-               'Junkpaws arrive bientôt sur l’App Store, pour iPhone et iPad. Il n’y a pas encore de date de '
+             L('Junkpaws is coming soon on the App Store, for iPhone. There is no release date yet.',
+               'Junkpaws arrive bientôt sur l’App Store, pour iPhone. Il n’y a pas encore de date de '
                'sortie.')),
             (L('Where is my progress saved?', 'Où est enregistrée ma progression ?'),
              L('On your device only. The game has no account, so your progress is not kept anywhere else. '
@@ -365,15 +365,16 @@ GAMES = [
                'Le studio ne peut pas rembourser un achat lui-même.')),
             (L('How do I change my choice about ads and consent?',
                'Comment changer mon choix sur les publicités et le consentement ?'),
-             L('In the game, open Settings, then Privacy. The Privacy button is shown where the law requires '
-               'consent (European Economic Area, United Kingdom, Switzerland). On iPhone and iPad you can also '
+             L('In the game, open Settings, then Ad choices. That button is shown where the law requires '
+               'consent (European Economic Area, United Kingdom, Switzerland). On iPhone you can also '
                'change the tracking permission in the device’s Settings, Privacy & Security, Tracking. '
-               'The [privacy policy](/games/junkpaws/privacy/) has the details.',
-               'Dans le jeu, ouvre Réglages, puis Confidentialité. Le bouton Confidentialité s’affiche là où '
-               'la loi exige un consentement (Espace économique européen, Royaume-Uni, Suisse). Sur iPhone et '
-               'iPad, tu peux aussi modifier l’autorisation de suivi dans Réglages de l’appareil, '
-               'Confidentialité et sécurité, Suivi. La [politique de confidentialité](/games/junkpaws/privacy/) '
-               'donne le détail.')),
+               'The [privacy policy](/games/junkpaws/privacy/) has the details; the Privacy button in Settings '
+               'opens it.',
+               'Dans le jeu, ouvre Réglages, puis Choix des pubs. Ce bouton s’affiche là où la loi exige un '
+               'consentement (Espace économique européen, Royaume-Uni, Suisse). Sur iPhone, tu peux aussi '
+               'modifier l’autorisation de suivi dans Réglages de l’appareil, Confidentialité et sécurité, '
+               'Suivi. La [politique de confidentialité](/games/junkpaws/privacy/) donne le détail ; le bouton '
+               'Confidentialité des Réglages l’ouvre.')),
             (L('I am stuck on a level. What can I do?', 'Je bloque sur un niveau. Que faire ?'),
              L('If an object is stuck, first remove what is on top of it: pieces that no bin wants wait on the '
                'tray. Three boosters can help: the magnet pulls three wanted pieces out of the heap, undo sends '
@@ -405,9 +406,10 @@ GAMES = [
                     'Le jeu ne demande ni compte, ni nom, ni adresse e-mail. Ta progression est enregistrée sur '
                     'ton appareil uniquement.')),
             ('h2', L('What is collected, and by whom', 'Ce qui est collecté, et par qui')),
-            ('p', L('The game uses four outside services. Each receives technical data from your device.',
+            ('p', L('The game uses four outside services. Each receives technical data from your device. '
+                    'Nothing is sold, and nothing is used to identify you by name.',
                     'Le jeu utilise quatre services extérieurs. Chacun reçoit des données techniques de ton '
-                    'appareil.')),
+                    'appareil. Rien n’est vendu, et rien ne sert à t’identifier par ton nom.')),
             ('table',
              [L('Service', 'Service'), L('Purpose', 'À quoi il sert'), L('What it receives', 'Ce qu’il reçoit')],
              [
@@ -434,23 +436,41 @@ GAMES = [
             ('h2', L('Advertising and consent', 'Publicité et consentement')),
             ('p', L('If you are in the European Economic Area, the United Kingdom or Switzerland, the game asks '
                     'for your consent at first launch, with Google’s consent form, before showing personalised '
-                    'ads. You can change your mind at any time in the game: Settings, then Privacy (the button '
-                    'is shown where the law requires it).',
+                    'ads. You can change your mind at any time in the game: Settings, then Ad choices (the '
+                    'button is shown where the law requires it).',
                     'Si tu es dans l’Espace économique européen, au Royaume-Uni ou en Suisse, le jeu te demande '
                     'ton accord au premier lancement, avec le formulaire de consentement de Google, avant '
                     'd’afficher des publicités personnalisées. Tu peux changer d’avis à tout moment dans le '
-                    'jeu : Réglages, puis Confidentialité (le bouton s’affiche là où la loi l’exige).')),
-            ('p', L('On iPhone and iPad, the system also asks whether you allow tracking. If you refuse, ads '
-                    'are still shown but are not personalised with your advertising identifier. You can change '
-                    'this in the device’s Settings, Privacy & Security, Tracking.',
-                    'Sur iPhone et iPad, le système te demande aussi si tu autorises le suivi. Si tu refuses, '
-                    'les publicités restent affichées mais ne sont pas personnalisées avec ton identifiant '
-                    'publicitaire. Tu peux modifier ce choix dans Réglages de l’appareil, Confidentialité et '
-                    'sécurité, Suivi.')),
+                    'jeu : Réglages, puis Choix des pubs (le bouton s’affiche là où la loi l’exige).')),
+            ('p', L('On iPhone, the system also asks whether you allow tracking. If you refuse, ads are still '
+                    'shown but are not personalised with your advertising identifier, and GameAnalytics does not '
+                    'receive it either. You can change this in the device’s Settings, Privacy & Security, '
+                    'Tracking.',
+                    'Sur iPhone, le système te demande aussi si tu autorises le suivi. Si tu refuses, les '
+                    'publicités restent affichées mais ne sont pas personnalisées avec ton identifiant '
+                    'publicitaire, et GameAnalytics ne le reçoit pas non plus. Tu peux modifier ce choix dans '
+                    'Réglages de l’appareil, Confidentialité et sécurité, Suivi.')),
             ('p', L('Google explains how it uses data here: [policies.google.com/technologies/partner-sites]'
                     '(https://policies.google.com/technologies/partner-sites).',
                     'Google explique son usage des données ici : [policies.google.com/technologies/'
                     'partner-sites](https://policies.google.com/technologies/partner-sites).')),
+            ('h2', L('Legal bases', 'Bases légales')),
+            ('p', L('Personalised ads and the advertising identifier: your consent, which you can withdraw as '
+                    'described above. Non-personalised ads and usage statistics: the publisher’s legitimate '
+                    'interest in financing a free game and improving it. Purchases: the performance of the sale '
+                    'you ask for.',
+                    'Publicités personnalisées et identifiant publicitaire : ton consentement, que tu peux '
+                    'retirer comme indiqué plus haut. Publicités non personnalisées et statistiques d’usage : '
+                    'l’intérêt légitime de l’éditeur à financer un jeu gratuit et à l’améliorer. Achats : '
+                    'l’exécution de la vente que tu demandes.')),
+            ('h2', L('Transfers outside Europe', 'Transferts hors d’Europe')),
+            ('p', L('Google, GameAnalytics, Unity and Apple may process data in the United States and other '
+                    'countries. They rely on the safeguards the GDPR provides for this, such as the European '
+                    'Commission’s standard contractual clauses or the EU-U.S. Data Privacy Framework.',
+                    'Google, GameAnalytics, Unity et Apple peuvent traiter des données aux États-Unis et dans '
+                    'd’autres pays. Ils s’appuient pour cela sur les garanties prévues par le RGPD, comme les '
+                    'clauses contractuelles types de la Commission européenne ou le cadre de protection des '
+                    'données UE-États-Unis.')),
             ('h2', L('Retention', 'Durée de conservation')),
             ('p', L('Data is kept by the services above under their own rules: '
                     '[Google](https://policies.google.com/privacy), '
@@ -469,13 +489,18 @@ GAMES = [
                     'Le jeu ne s’adresse pas aux enfants de moins de 13 ans et ne collecte pas sciemment leurs '
                     'données.')),
             ('h2', L('Your rights', 'Tes droits')),
-            ('p', L('You can ask for access to your data, for its deletion, or object to its processing by '
-                    'writing to the address above. Deleting the game erases the progress stored on your device. '
-                    'You can also contact your country’s data protection authority (in France, the CNIL).',
-                    'Tu peux demander l’accès à tes données, leur effacement, ou t’opposer à leur traitement en '
-                    'écrivant à l’adresse ci-dessus. Supprimer le jeu efface la progression enregistrée sur ton '
-                    'appareil. Tu peux aussi saisir l’autorité de protection des données de ton pays (en '
-                    'France, la CNIL).')),
+            ('p', L('You can ask for access to your data, for its correction or deletion, or object to its '
+                    'processing by writing to the address above; the publisher passes the request on to the '
+                    'services concerned. Deleting the game erases the progress stored on your device. Resetting '
+                    'the advertising identifier (Settings, Privacy & Security, Tracking, or refusing tracking) '
+                    'breaks the link with past ad data. You can also contact your country’s data protection '
+                    'authority (in France, the CNIL).',
+                    'Tu peux demander l’accès à tes données, leur rectification ou leur effacement, ou t’opposer '
+                    'à leur traitement en écrivant à l’adresse ci-dessus ; l’éditeur transmet la demande aux '
+                    'services concernés. Supprimer le jeu efface la progression enregistrée sur ton appareil. '
+                    'Refuser le suivi (Réglages, Confidentialité et sécurité, Suivi) coupe le lien avec les '
+                    'données publicitaires passées. Tu peux aussi saisir l’autorité de protection des données de '
+                    'ton pays (en France, la CNIL).')),
             ('h2', L('Changes', 'Modifications')),
             ('p', L('This page is updated when the game changes. The date at the top shows the latest version.',
                     'Cette page est mise à jour quand le jeu change. La date en haut indique la dernière '
@@ -527,20 +552,20 @@ PRINCIPLES = [
 HOME = {
     'title': L('{studio}: small handcrafted mobile games', '{studio} : petits jeux mobiles faits main'),
     'description': L('{studio} is the one-person mobile game studio of Mathéo Riba, independent developer in '
-                     'France. First game: Junkpaws, a sorting puzzle for iPhone and iPad, coming soon.',
+                     'France. First game: Junkpaws, a sorting puzzle for iPhone, coming soon.',
                      '{studio} est le studio de jeux mobiles de Mathéo Riba, développeur indépendant en France. '
-                     'Premier jeu : Junkpaws, un casse-tête de tri pour iPhone et iPad, bientôt disponible.'),
+                     'Premier jeu : Junkpaws, un casse-tête de tri pour iPhone, bientôt disponible.'),
     'eyebrow': L('Independent mobile game studio · France', 'Studio indépendant de jeux mobiles · France'),
     'h1': L('Small games, <em>made by hand</em>.', 'De petits jeux, <em>faits main</em>.'),
     'lead': L('{studio} is the one-person studio of Mathéo Riba, an independent developer in France. '
-              'First game on the way: Junkpaws, a sorting puzzle for iPhone and iPad.',
+              'First game on the way: Junkpaws, a sorting puzzle for iPhone.',
               '{studio} est le studio d’une seule personne : Mathéo Riba, développeur indépendant en France. '
-              'Premier jeu en route : Junkpaws, un casse-tête de tri pour iPhone et iPad.'),
+              'Premier jeu en route : Junkpaws, un casse-tête de tri pour iPhone.'),
     'cta_game': L('Discover Junkpaws', 'Découvrir Junkpaws'),
     'cta_games': L('All games', 'Tous les jeux'),
     'featured_label': L('First game', 'Premier jeu'),
     'featured_points': [
-        L('Free, on iPhone and iPad', 'Gratuit, sur iPhone et iPad'),
+        L('Free, on iPhone', 'Gratuit, sur iPhone'),
         L('30 families of objects, six places to unlock', '30 familles d’objets, six lieux à débloquer'),
         L('In English and French, no account needed', 'En français et en anglais, sans compte'),
     ],
