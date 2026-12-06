@@ -559,6 +559,17 @@ def make_brand(font):
             canvas.paste(mark(180), 20, 20)
             canvas.fill(font.text(SITE['name'], size, 232, 160)[0], colour)
             canvas.png(brand(name))
+    # The studio screen the games open on, mark over name, drawn for an ink background. Each game copies it
+    # (Junkyard: Assets/Junkyard/Resources/StudioLogo.png) and shows it on INK, the colour of its launch screen.
+    path = brand('logo-splash.png')
+    if stale(path, __file__, os.path.join(ROOT, 'build.py')):
+        size, tile = 170, 420
+        text = font.width(SITE['name'], size)
+        width = int(max(tile, text) + 40)
+        canvas = Canvas(width, tile + 220)
+        canvas.paste(mark(tile, tile=TILE_ON_DARK), (width - tile) // 2, 0)
+        canvas.fill(font.text(SITE['name'], size, (width - text) / 2, tile + 190)[0], SAND)
+        canvas.png(path)
 
 
 def phone(canvas, x, y, w, h, colour='#1a1410'):
