@@ -1,0 +1,184 @@
+<!doctype html>
+<!--
+  Isula Games: the studio screen the games open on, drawn as layers.
+  Each element with a data-layer attribute is exported on its own, cropped, with a transparent background,
+  by a headless Chromium (page.screenshot with omitBackground). The games animate the layers
+  (Junkyard: Assets/Junkyard/Resources/Studio/, layout.json gives each layer's rectangle on this 1000 x 1200 page).
+  Open ?all to see the whole composition on its background.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: Baloo; src: url("../../assets/fonts/baloo2-extrabold-latin.woff"); }
+  html, body { margin: 0; background: transparent; }
+  #page { position: relative; width: 1000px; height: 1200px; overflow: hidden; }
+  body.all #page { background: radial-gradient(ellipse 70% 55% at 50% 42%, #1d5e6e 0%, #113b48 55%, #0a2129 100%); }
+  [data-layer] { position: absolute; }
+  svg { overflow: visible; }
+</style>
+</head>
+<body>
+<div id="page">
+  <!-- Background: a soft pool of light on ink. Stretched to the screen by the game. -->
+  <div data-layer="background" style="left:0;top:0;width:1000px;height:1200px;
+       background: radial-gradient(ellipse 70% 55% at 50% 42%, #1d5e6e 0%, #113b48 55%, #0a2129 100%);"></div>
+
+  <!-- Rays behind the emblem, turned slowly by the game. -->
+  <svg data-layer="rays" style="left:100px;top:0px" width="800" height="800" viewBox="-400 -400 800 800">
+    <defs>
+      <radialGradient id="rayFade"><stop offset="0.15" stop-color="#ffe7a8" stop-opacity="0.9"/>
+        <stop offset="1" stop-color="#ffe7a8" stop-opacity="0"/></radialGradient>
+    </defs>
+    <g id="rayWedges" fill="url(#rayFade)"></g>
+  </svg>
+
+  <!-- Warm glow under the emblem. -->
+  <div data-layer="glow" style="left:150px;top:50px;width:700px;height:700px;border-radius:50%;
+       background: radial-gradient(circle, rgba(255,190,90,0.55) 0%, rgba(255,150,70,0.18) 40%, rgba(255,140,60,0) 70%);"></div>
+
+  <!-- The emblem: an island at sunset, in a round badge. -->
+  <svg data-layer="emblem" style="left:280px;top:180px" width="440" height="440" viewBox="0 0 440 440">
+    <defs>
+      <clipPath id="badge"><circle cx="220" cy="220" r="186"/></clipPath>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffcf5c"/><stop offset="0.55" stop-color="#ff9a4d"/><stop offset="1" stop-color="#ff6f5b"/>
+      </linearGradient>
+      <radialGradient id="sun"><stop offset="0" stop-color="#fffbe8"/><stop offset="0.7" stop-color="#ffe9a3"/>
+        <stop offset="1" stop-color="#ffd36b"/></radialGradient>
+      <radialGradient id="sunHalo"><stop offset="0.5" stop-color="#fff4c4" stop-opacity="0.75"/>
+        <stop offset="1" stop-color="#fff4c4" stop-opacity="0"/></radialGradient>
+      <linearGradient id="hill" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#3fd0b3"/><stop offset="0.6" stop-color="#1e9a8a"/><stop offset="1" stop-color="#136b68"/>
+      </linearGradient>
+      <linearGradient id="hillBack" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#2a8f8a"/><stop offset="1" stop-color="#17605f"/>
+      </linearGradient>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#1fa3b0"/><stop offset="1" stop-color="#0f5f78"/>
+      </linearGradient>
+      <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff8e4"/><stop offset="1" stop-color="#f2d79c"/>
+      </linearGradient>
+    </defs>
+    <!-- shadow and dark outline of the badge -->
+    <circle cx="220" cy="232" r="212" fill="#06161c" opacity="0.55"/>
+    <circle cx="220" cy="220" r="212" fill="#0b2530"/>
+    <circle cx="220" cy="220" r="201" fill="url(#rim)"/>
+    <g clip-path="url(#badge)">
+      <rect x="0" y="0" width="440" height="440" fill="url(#sky)"/>
+      <circle cx="232" cy="160" r="118" fill="url(#sunHalo)"/>
+      <circle cx="232" cy="160" r="70" fill="url(#sun)"/>
+      <!-- far island -->
+      <path d="M40 300 C 90 262, 120 250, 150 262 C 175 272, 190 268, 205 300 Z" fill="url(#hillBack)" opacity="0.85"/>
+      <!-- main island: two peaks -->
+      <path d="M92 318 C 120 296, 140 240, 168 196 C 180 178, 192 178, 204 196 C 216 214, 222 226, 234 222
+               C 248 216, 258 196, 276 200 C 296 205, 318 262, 360 318 Z" fill="url(#hill)"/>
+      <!-- light side of the peaks -->
+      <path d="M168 196 C 180 178, 192 178, 204 196 C 196 194, 186 200, 178 216 C 166 240, 150 272, 128 300
+               C 140 270, 152 226, 168 196 Z" fill="#7fe8d0" opacity="0.55"/>
+      <path d="M276 200 C 284 202, 292 214, 300 230 C 290 222, 280 222, 268 232 C 262 220, 266 204, 276 200 Z"
+            fill="#7fe8d0" opacity="0.5"/>
+      <!-- palm tree -->
+      <path d="M300 300 C 302 276, 300 256, 292 238" stroke="#0e4a45" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <g fill="#0e4a45">
+        <path d="M292 238 C 276 226, 258 228, 248 238 C 262 234, 276 236, 292 240 Z"/>
+        <path d="M292 238 C 306 222, 326 222, 336 232 C 322 230, 306 232, 293 241 Z"/>
+        <path d="M292 238 C 286 220, 290 206, 302 198 C 296 212, 296 224, 294 240 Z"/>
+        <path d="M292 238 C 300 228, 316 230, 324 246 C 312 238, 302 238, 292 241 Z"/>
+        <path d="M292 238 C 282 232, 268 238, 262 252 C 272 242, 282 240, 292 241 Z"/>
+      </g>
+      <!-- sea and waves -->
+      <rect x="0" y="306" width="440" height="140" fill="url(#sea)"/>
+      <path d="M0 312 C 30 302, 55 302, 85 312 S 140 322, 170 312 S 225 302, 255 312 S 310 322, 340 312 S 395 302, 440 312"
+            stroke="#bff3e8" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <path d="M20 350 C 45 342, 70 342, 95 350 S 145 358, 170 350" stroke="#7fd9cf" stroke-width="7" fill="none"
+            stroke-linecap="round" opacity="0.9"/>
+      <path d="M230 362 C 255 354, 280 354, 305 362 S 355 370, 380 362" stroke="#7fd9cf" stroke-width="7" fill="none"
+            stroke-linecap="round" opacity="0.9"/>
+      <path d="M120 392 C 140 386, 160 386, 180 392 S 220 398, 240 392" stroke="#5cc4bf" stroke-width="6" fill="none"
+            stroke-linecap="round" opacity="0.8"/>
+      <!-- gloss -->
+      <ellipse cx="170" cy="92" rx="120" ry="52" fill="#ffffff" opacity="0.16" transform="rotate(-18 170 92)"/>
+    </g>
+    <circle cx="220" cy="220" r="186" fill="none" stroke="#0b2530" stroke-width="6"/>
+  </svg>
+
+  <!-- The name, letter by letter, then its flash (white silhouettes the game lights as each letter lands). -->
+  <svg id="word" style="position:absolute;left:0;top:600px" width="1000" height="300" viewBox="0 0 1000 300"></svg>
+
+  <!-- GAMES on its ribbon. -->
+  <svg data-layer="games" style="left:300px;top:872px" width="400" height="124" viewBox="0 0 400 124">
+    <defs>
+      <linearGradient id="ribbon" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#2fc0ad"/><stop offset="1" stop-color="#15746e"/>
+      </linearGradient>
+    </defs>
+    <rect x="6" y="16" width="388" height="100" rx="50" fill="#06161c" opacity="0.5"/>
+    <rect x="6" y="6" width="388" height="100" rx="50" fill="#0b2530"/>
+    <rect x="15" y="14" width="370" height="84" rx="42" fill="url(#ribbon)"/>
+    <rect x="36" y="20" width="328" height="30" rx="15" fill="#ffffff" opacity="0.14"/>
+    <text x="207" y="78" text-anchor="middle" font-family="Baloo" font-size="62" letter-spacing="14"
+          fill="#fff6dc">GAMES</text>
+  </svg>
+
+  <!-- A four-point twinkle, placed and pulsed by the game. -->
+  <svg data-layer="sparkle" style="left:20px;top:20px" width="80" height="80" viewBox="-40 -40 80 80">
+    <defs><radialGradient id="twinkle"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#fff2c0" stop-opacity="0"/></radialGradient></defs>
+    <circle r="22" fill="url(#twinkle)" opacity="0.8"/>
+    <path d="M0 -38 C 4 -8, 8 -4, 38 0 C 8 4, 4 8, 0 38 C -4 8, -8 4, -38 0 C -8 -4, -4 -8, 0 -38 Z" fill="#fffbe8"/>
+  </svg>
+</div>
+
+<script>
+  // Rays: sixteen wedges round the centre.
+  const wedges = document.getElementById('rayWedges');
+  for (let i = 0; i < 16; i++) {
+    const a = (i / 16) * Math.PI * 2, w = Math.PI / 30;
+    const p = (r, t) => `${(Math.cos(t) * r).toFixed(1)} ${(Math.sin(t) * r).toFixed(1)}`;
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', `M0 0 L${p(400, a - w)} L${p(400, a + w)} Z`);
+    wedges.appendChild(path);
+  }
+
+  // The name: each letter a layer of its own (extrusion, outline, glossy fill), spaced from the font's advances.
+  const NAME = 'ISULA', SIZE = 250, TRACK = 6, BASE = 215;
+  const NS = 'http://www.w3.org/2000/svg';
+  const word = document.getElementById('word');
+  const defs = document.createElementNS(NS, 'defs');
+  defs.innerHTML = `
+    <linearGradient id="letterFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffdf2"/><stop offset="0.48" stop-color="#ffefc4"/>
+      <stop offset="0.52" stop-color="#ffd978"/><stop offset="1" stop-color="#f6a93b"/>
+    </linearGradient>`;
+  word.appendChild(defs);
+  window.ready = document.fonts.load(`${SIZE}px Baloo`).then(() => {
+    const ctx = document.createElement('canvas').getContext('2d');
+    ctx.font = `${SIZE}px Baloo`;
+    const widths = [...NAME].map(c => ctx.measureText(c).width);
+    const total = widths.reduce((s, w) => s + w, 0) + TRACK * (NAME.length - 1);
+    let x = 500 - total / 2;
+    [...NAME].forEach((c, i) => {
+      const cx = x + widths[i] / 2;
+      const text = (attrs) => `<text x="${cx}" text-anchor="middle" font-family="Baloo" font-size="${SIZE}" ${attrs}>${c}</text>`;
+      for (const flash of [false, true]) {
+        const g = document.createElementNS(NS, 'g');
+        g.setAttribute('data-layer', `${flash ? 'flash' : 'letter'}${i}`);
+        g.innerHTML = flash
+          ? text(`y="${BASE}" fill="#ffffff" stroke="#ffffff" stroke-width="10" stroke-linejoin="round"`)
+          : text(`y="${BASE + 16}" fill="#06161c" stroke="#06161c" stroke-width="30" stroke-linejoin="round"`) +
+            text(`y="${BASE}" fill="#0b2530" stroke="#0b2530" stroke-width="30" stroke-linejoin="round"`) +
+            text(`y="${BASE}" fill="url(#letterFill)"`);
+        word.appendChild(g);
+      }
+      x += widths[i] + TRACK;
+    });
+    if (location.search.includes('all')) {
+      document.body.classList.add('all');
+      document.querySelectorAll('[data-layer^="flash"], [data-layer="sparkle"], [data-layer="background"]')
+        .forEach(e => e.style.display = 'none');
+    }
+  });
+</script>
+</body>
+</html>
